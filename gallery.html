@@ -1,0 +1,40 @@
+---
+layout: default
+title: Gallery
+permalink: /gallery/
+---
+<section class="intro">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }} Click a snippet to see its CSS and how to use it.</p>
+  <input id="search" type="search" placeholder="Filter snippets…" autocomplete="off">
+</section>
+
+{% assign snippets = site.pages | where_exp: "p", "p.path contains 'snippets/'" | sort: "name" %}
+<ul class="gallery" id="gallery">
+  {% for s in snippets %}
+  {% assign name = s.name | remove: ".md" %}
+  {% assign cover = s.cover | remove: "[[" | remove: "]]" %}
+  {% assign slug = name | slugify %}
+  <li style="view-transition-name: card-{{ slug }}" data-name="{{ name | downcase }} {{ s.author | downcase }}">
+    <a href="{{ s.url | relative_url }}">
+      {% if cover != "" %}<img style="view-transition-name: cover-{{ slug }}" loading="lazy" src="{{ '/attachments/' | append: cover | relative_url | uri_escape }}" alt="{{ name }}">{% endif %}
+      <span class="name">{{ name }}</span>
+      {% if s.author %}<span class="author">{{ s.author }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+<script>
+  function filter(q) {
+    document.querySelectorAll("#gallery li").forEach(function (li) {
+      li.hidden = li.dataset.name.indexOf(q) === -1;
+    });
+  }
+  document.getElementById("search").addEventListener("input", function (e) {
+    var q = e.target.value.toLowerCase();
+    // Animate cards re-flowing where supported, plain filter elsewhere
+    if (document.startViewTransition) document.startViewTransition(function () { filter(q); });
+    else filter(q);
+  });
+</script>

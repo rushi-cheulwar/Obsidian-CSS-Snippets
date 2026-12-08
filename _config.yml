@@ -1,0 +1,30 @@
+# GitHub Pages / Jekyll config for the snippets gallery.
+# The Obsidian vault is untouched: snippets/*.md and attachments/ are used as-is.
+title: Obsidian CSS Snippets
+description: A collection of community CSS snippets for customizing ObsidianMD's interface.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  parse_block_html: true   # render markdown inside the README <details> block
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter   # README.md has no front matter
+  - jekyll-readme-index            # README.md becomes the homepage
+
+exclude:
+  - "all snippets.base"
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: "snippets"
+    values:
+      layout: snippet

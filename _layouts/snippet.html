@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="snippet">
+  <p><a href="{{ '/gallery/' | relative_url }}">&larr; All snippets</a></p>
+  <p class="meta">
+    {% if page.author %}By <strong>{{ page.author }}</strong>{% endif %}
+    {% if page.source %} · <a href="{{ page.source }}">Source</a>{% endif %}
+    {% if page["obsidian-version"] %} · Tested on Obsidian {{ page["obsidian-version"] }}{% endif %}
+  </p>
+  <div class="snippet-content">
+    {{ content }}
+  </div>
+</article>
+<script>
+  // Pair the first image with its gallery card so the page change morphs between them
+  var cover = document.querySelector(".snippet-content img");
+  if (cover) cover.style.viewTransitionName = "cover-{{ page.name | remove: '.md' | slugify }}";
+</script>
