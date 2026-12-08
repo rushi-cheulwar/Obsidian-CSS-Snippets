@@ -38,7 +38,8 @@ You can either grab the whole vault at once, or copy snippets individually:
 
 ## ◩ Included Snippets
 
-<details> <summary>Click to expand/collapse</summary>
+<details markdown="1">
+<summary>Click to expand/collapse</summary>
 
 - [blockquote styling - 01.md](snippets/blockquote%20styling%20-%2001.md)
 - [blockquote styling - 02.md](snippets/blockquote%20styling%20-%2002.md)
@@ -154,7 +155,8 @@ You can either grab the whole vault at once, or copy snippets individually:
 
 ## ◩ Additional Resources and Links
 
-<details> <summary>Click to expand/collapse</summary>
+<details markdown="1">
+<summary>Click to expand/collapse</summary>
 
 - [#appearance](https://discord.com/channels/686053708261228577/702656734631821413) / Obsidian discord
 - [Obsidian CSS Quick Guide](https://forum.obsidian.md/t/obsidian-css-quick-guide/58178) by FireIsGood (mostly about using the inspector)

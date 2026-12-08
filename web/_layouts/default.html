@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ page.title | default: page.name | remove: ".md" }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/web/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav>
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/gallery/' | relative_url }}"{% if page.url == "/gallery/" or page.path contains "snippets/" %} aria-current="page"{% endif %}>Gallery</a>
+      {% if site.github.repository_url %}<a href="{{ site.github.repository_url }}">GitHub</a>{% endif %}
+    </nav>
+  </header>
+  {% if page.url == "/" %}
+  <main class="readme">
+    {% comment %}README links point at snippets/*.md; send them to the rendered pages{% endcomment %}
+    {{ content | replace: '.md"', '.html"' }}
+  </main>
+  <script>
+    // README TOC uses GitHub-style anchors (#-Introduction); match them to kramdown's ids
+    document.querySelectorAll('.readme a[href^="#"]').forEach(function (a) {
+      var id = decodeURIComponent(a.getAttribute("href").slice(1)).toLowerCase();
+      var el = document.getElementById(id) || document.getElementById(id.replace(/^-/, ""));
+      if (el) a.setAttribute("href", "#" + el.id);
+    });
+  </script>
+  {% else %}
+  <main>
+    {{ content }}
+  </main>
+  {% endif %}
+  <script>
+    // Copy button for code blocks
+    document.querySelectorAll("div.highlighter-rouge").forEach(function (block) {
+      var btn = document.createElement("button");
+      btn.className = "copy";
+      btn.textContent = "Copy";
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(block.querySelector("code").innerText).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        });
+      });
+      block.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
